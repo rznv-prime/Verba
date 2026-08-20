@@ -1,0 +1,13 @@
+node_modules/
+.idea/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.tsbuildinfo
+.DS_Store
+*.pem
+.env
+.env.local
+supabase/.branches/
+supabase/.temp/

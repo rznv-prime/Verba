@@ -1,0 +1,16 @@
+{
+  "name": "verba",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "mobile": "pnpm --filter mobile start",
+    "gen-types": "pnpm --filter @verba/shared-types gen"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "pnpm": {
+    "onlyBuiltDependencies": ["@sentry/cli"]
+  }
+}
