@@ -39,7 +39,7 @@ packages/shared-types/    # @verba/shared-types — DB row types + cross-runtime
 
 **Data model** (implemented in `supabase/migrations/20260820120000_init_schema.sql`, mirrors DESIGN.md §3): `profiles` (role: teacher|student), `rooms` → `room_members`, `plans` → `plan_words`; content tables `words`, `word_content`, `confusable_groups`, `example_sentences`, `synonym_sets`; per-user tables `user_words`, `progress` (spaced-repetition state per student/word). Every table has RLS enabled; content tables are readable by any authenticated user and writable only by the service role (i.e. only from Edge Functions).
 
-**Room joining**: invite code + QR encoding a `verba://join/{invite_code}` deep link, handled by `app/join/[code].tsx` (no universal-link fallback configured yet — `scheme: "verba"` only). Joining goes through the `join_room` Postgres RPC (`SECURITY DEFINER`, same migration file) rather than a direct client-side INSERT into `room_members` — there is intentionally no client INSERT policy on that table. `join_room`'s `room_full` status is reserved in `packages/shared-types` but the function never returns it yet, since DESIGN.md §8 hasn't settled room size limits.
+**Room joining**: invite code + QR encoding a `verba://join/{invite_code}` deep link, handled by `app/join/[code].tsx` (no universal-link fallback configured yet — `scheme: "verba"` only). Joining goes through the `join_room` Postgres RPC (`SECURITY DEFINER`, same migration file) rather than a direct client-side INSERT into `room_members` — there is intentionally no client INSERT policy on that table. `join_room`'s `room_full` status is reserved in `packages/shared-types` but the function never returns it yet, since DESIGN.md §10 hasn't settled room size limits.
 
 ## apps/mobile architecture
 
@@ -60,7 +60,7 @@ Free content APIs used for bootstrap data: Free Dictionary API (definitions/tran
 
 `packages/shared-types` (`@verba/shared-types`) is meant to hold `supabase gen types typescript` output, but `src/database.ts` is currently **hand-authored** to mirror the migration file (the CLI/Docker needed for real codegen isn't available in every environment). It intentionally includes a `Relationships: []` field per table — `@supabase/postgrest-js`'s generic constraints silently resolve query results to `never` without it. When you change the schema, update this file by hand to match (or run `pnpm gen-types` if you have `supabase start` available) — don't let it drift, since `apps/mobile/src/lib/supabase.ts` is typed against it. `src/index.ts` also carries hand-written cross-cutting contracts that aren't DB tables: `JoinRoomResult` (the `join_room` RPC's return shape) and the Edge Function request/response types.
 
-## Open decisions (see DESIGN.md §8)
+## Open decisions (see DESIGN.md §10)
 
 - Spaced-repetition algorithm not yet chosen (SM-2 vs FSRS).
 - Per-user/day rate limits for live LLM calls not yet defined.
